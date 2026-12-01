@@ -171,7 +171,7 @@ details#lessonBox summary::-webkit-details-marker{display:none}
 .hp p{margin:.5em 0}.hp .ind{text-indent:2.2em}.hp .hc{text-align:center}.hp .b{font-weight:700}
 .hp .v{color:#0b2a6b;border-bottom:1px dotted #777;padding:0 .2em}
 .hp .rt{float:right}
-.zbag{position:relative;width:62%;margin:3% auto 2%;aspect-ratio:1.55;border:2px solid rgba(120,160,200,.7);border-radius:6px;background:linear-gradient(135deg,rgba(220,235,250,.55),rgba(255,255,255,.35) 45%,rgba(200,220,240,.5));box-shadow:inset 0 0 0 4px rgba(255,255,255,.5)}
+.zbag{position:relative;width:70%;margin:3% auto 2%;aspect-ratio:1.55;border:2px solid rgba(120,160,200,.7);border-radius:6px;background:linear-gradient(135deg,rgba(220,235,250,.55),rgba(255,255,255,.35) 45%,rgba(200,220,240,.5));box-shadow:inset 0 0 0 4px rgba(255,255,255,.5)}
 .zbag.sm{width:100%;margin:0}
 .zbag .zzip{position:absolute;left:0;right:0;top:15%;height:4%;background:repeating-linear-gradient(90deg,#4a90c8 0 3px,#8fbfe6 3px 6px);opacity:.85}
 .zbag .stp{position:absolute;bottom:5%;width:9%;height:3%;background:#9aa2ab;border-radius:2px;box-shadow:0 1px 0 #555}
@@ -2821,12 +2821,8 @@ const DOCS={
      <p style="margin-top:8%">ลงชื่อ ................ พยาน</p><div class="pn">แผ่นที่ ๒/๒</div></div>`},
  video:{n:'วัตถุพยาน — แฟลชไดรฟ์คลิปวิดีโอ (หมาย วจ./วล.)',stamps:['vbag','vbox','vcourt','vcase','vmark','vparty','vjudge','vdate'],
    zones:{vbox:[50,2.5,47,22],vcourt:[50,2.5,47,3.67],vcase:[50,6.17,47,3.67],vmark:[50,9.83,47,3.67],vparty:[50,13.5,47,3.67],vjudge:[50,17.17,47,3.67],vdate:[50,20.83,47,3.67],vbag:[20,57,60,30]},
-   body:P=>`<div style="width:40%;font-size:.85em">วัตถุพยาน${P.party}<br>คดีหมายเลขดำที่ ${P.case}</div><div style="height:17%"></div>
-   <div class="t" style="font-size:1em">แฟลชไดรฟ์บันทึกภาพเคลื่อนไหว (คลิปวิดีโอ)</div>
-   <p style="font-size:.85em;margin:.3em 0">ไฟล์: VIDEO_0105_0812.mp4 บันทึก ๕ ม.ค. ๒๕๖๙ เวลา ๐๘.๑๒ น. ยาว ๒ นาที ๐๘ วินาที<br>พิสูจน์: ลำดับเหตุการณ์ก่อนเกิดเหตุ · ส่งสำเนาให้อีกฝ่ายแล้ว ๑ ชุด</p>
-   <p style="text-align:right;font-size:.85em;margin:0">ลงชื่อ ......................... ทนาย${P.party}</p>
-   <div style="position:absolute;left:20%;top:57%;width:60%;height:30%;border:2px dashed #bbb;border-radius:6px;display:grid;place-items:center;color:#bbb;font-size:.85em">(ตำแหน่งเย็บถุงซิปล็อก)</div>
-   <div style="position:absolute;left:8%;bottom:4%;font-size:.75em;color:#888">กระดาษ A4</div>`},
+   body:P=>`<div style="position:absolute;left:20%;top:57%;width:60%;height:30%;border:2px dashed #bbb;border-radius:6px;display:grid;place-items:center;color:#bbb;font-size:.85em">(ตำแหน่งเย็บถุงซิปล็อก)</div>
+   <div style="position:absolute;left:8%;bottom:4%;font-size:.75em;color:#888">กระดาษ A4 (เปล่า)</div>`},
  complaint:{n:'คำฟ้อง (หน้าแรก)',stamps:['sign','fee','recv','black','order'],
    zones:{recv:[2,1,40,15],black:[56,1,42,8],fee:[56,9.5,42,8],order:[3,19,94,12],sign:[45,81,52,15]},
    body:()=>`<div class="formbox" style="left:3%;top:19%;width:94%;height:12%">คำสั่ง</div><div style="height:31%"></div><div class="t">คำฟ้อง</div>
@@ -4240,17 +4236,9 @@ regG('📌 ความรู้ทนาย','P01','ใบมอบฉันท
 
 /* วัตถุพยาน วล.๑ — แฟลชไดรฟ์คลิปกล้องหน้ารถจำเลย */
 const VSHEET=(o)=>Hq(`<div class="vbox"><div>ศาล <b>จังหวัดตัวอย่าง</b></div><div>คดีหมายเลขดำที่ <b>${o.no}</b></div><div>เอกสารหมาย <b class="mk">${o.mk}</b><b>(แฟลชไดรฟ์ ๑ อัน)</b></div><div>ผู้อ้างส่ง <b>${o.party}</b></div><div>ผู้พิพากษา <b><span class="sgp">(ผู้พิพากษาลงชื่อ)</span></b></div><div>วันที่ <b>${o.date}</b></div></div>
-<div style="width:56%;font-size:.92em"><b>${o.head}</b><br>คดีหมายเลขดำที่ ${o.no}<br>${o.parties}</div>
-<p class="b hc" style="margin-top:7%">${o.title}</p>
-<table class="vtab"><tr><th style="width:24%">รายการ</th><th>รายละเอียด</th></tr>
-<tr><td>ชนิดวัตถุพยาน</td><td>แฟลชไดรฟ์ (USB Flash Drive) สีดำ ความจุ ๑๖ GB จำนวน ๑ อัน</td></tr>
-<tr><td>แหล่งที่มา</td><td>${o.src}</td></tr>
-<tr><td>ไฟล์ในแฟลชไดรฟ์</td><td>${o.files}</td></tr>
-<tr><td>สิ่งที่ประสงค์จะพิสูจน์</td><td>${o.proof}</td></tr></table>
-<p style="font-size:.86em;margin:1% 0">ข้าพเจ้าขอรับรองว่าไฟล์ข้างต้นคัดลอกจากหน่วยความจำของกล้องโดยไม่มีการตัดต่อ ดัดแปลง และได้ส่งสำเนาไฟล์ให้${o.other}แล้ว ๑ ชุด</p>
-<p style="text-align:right;font-size:.86em;margin:0">ลงชื่อ <span class="sgp">(ทนายลงชื่อ)</span> ${o.role}<br>( ${o.lawyer} )</p>
-${ZIPBAG(o.mk,{no:o.no,sig:'(ทนายลงชื่อ)'})}
-<p class="hc" style="font-size:.78em;color:#555;margin:0">▲ แฟลชไดรฟ์ติดป้าย ${o.mk} · ใส่ถุงซิปล็อก · เย็บลวด ๒ จุดที่ขอบล่างของถุง ติดกับกระดาษ A4 แผ่นนี้ · ไม่ปิดเทป ไม่เย็บปากถุง เพื่อเปิดหยิบแฟลชไดรฟ์ได้ตอนถามพยาน</p>`);
+<div style="height:30%"></div>
+${ZIPBAG(o.mk,{no:o.no})}
+<p class="hc" style="font-size:.78em;color:#555;margin:2% 0 0">▲ กระดาษ A4 · ตรายางช่องหมายมุมขวาบน · ถุงซิปล็อกเย็บลวด ๒ จุดที่ขอบล่าง · แฟลชไดรฟ์ติดป้าย ${o.mk} และเลขคดี</p>`);
 const VHOW=Hq(`<p class="b hc">วิธีส่งวัตถุพยาน “แฟลชไดรฟ์ / คลิปวิดีโอ” และการหมาย วจ. / วล.</p>
 <table class="vtab"><tr><th style="width:14%">หมาย</th><th>ใช้กับ</th></tr>
 <tr><td><b>จ. / ล.</b></td><td><b>เอกสาร</b> (กระดาษ) ที่โจทก์ / จำเลยอ้างส่ง</td></tr>
@@ -4260,7 +4248,7 @@ const VHOW=Hq(`<p class="b hc">วิธีส่งวัตถุพยาน 
 <li><b>ทำสำเนา</b> ชุดส่งศาล ๑ อัน + ส่งให้อีกฝ่าย ๑ ชุด (แฟลชไดรฟ์หรือแผ่นซีดี) และเก็บต้นฉบับไว้ที่สำนักงาน — ระบุในบัญชีระบุพยานด้วย</li>
 <li><b>ติดป้ายบนตัวแฟลชไดรฟ์</b> เลขคดี และเว้นที่เขียนหมาย (วจ./วล.) — เขียนเลขหมาย<b>หลังศาลรับและกำหนดเลขแล้ว</b></li>
 <li><b>ใส่ถุงซิปล็อก</b> ปิดซิปไว้เฉย ๆ — <b>ไม่ติดเทปปิดปากถุง</b> เพราะต้องเปิดหยิบแฟลชไดรฟ์ไปเปิดคลิปขณะถามพยาน แล้วใส่กลับคืนถุงเดิม</li>
-<li><b>เย็บติดกระดาษ A4</b> เย็บลวด ๒ จุดที่<b>ขอบล่างของถุง</b> — ห้ามเย็บทะลุตัวแฟลชไดรฟ์ · บนกระดาษเขียนเลขคดี คู่ความ รายการไฟล์ สิ่งที่จะพิสูจน์ และทนายลงชื่อรับรอง</li>
+<li><b>เย็บติดกระดาษ A4 เปล่า</b> เย็บลวด ๒ จุดที่<b>ขอบล่างของถุง</b> — ห้ามเย็บทะลุตัวแฟลชไดรฟ์</li>
 <li><b>ประทับตรายางช่องหมายเอกสาร</b> ที่<b>มุมขวาบนของกระดาษ A4</b> (ไม่ประทับบนถุง) → เขียนชื่อศาล เลขคดี</li>
 <li><b>เมื่อศาลรับเข้าสำนวน</b> เขียนเลขหมายในช่อง “เอกสารหมาย” เป็น <b>วจ.๑ / วล.๑</b> พร้อมจำนวน เช่น “(แฟลชไดรฟ์ ๑ อัน)” · เขียนผู้อ้างส่ง · <b>ผู้พิพากษาลงชื่อ</b> (ทนายห้ามเซ็นแทน) · ประทับวันที่ใต้ชื่อผู้พิพากษา · เขียนหมายเดียวกันบนป้ายแฟลชไดรฟ์</li>
 <li><b>วันสืบพยาน</b> แจ้งศาลล่วงหน้าว่าจะเปิดคลิป เตรียมโน้ตบุ๊ก/สายต่อจอ ถ้ามีเสียงสนทนา ให้ทำ<b>บันทึกถอดข้อความ</b>แนบเป็นเอกสาร (จ./ล.) และให้พยานผู้บันทึกหรือผู้รู้เห็นเบิกความยืนยันที่มาของคลิป</li></ol>
@@ -4271,8 +4259,7 @@ const VR={head:'วัตถุพยานจำเลย',no:'อ.๑๒๐๐
 regR('R13V','วันที่ ⑧ข วัตถุพยาน วล.๑ — แฟลชไดรฟ์คลิปกล้องหน้ารถ (แนบ A4 + ถุงซิปล็อก)','ทนายจำเลย (ผู้อ้างส่ง) · ผู้พิพากษาลงชื่อในช่องหมาย','ส่งพร้อมบัญชีระบุพยาน — ศาลรับเข้าสำนวนแล้วกำหนดเป็น วล.๑ (วัตถุพยานจำเลย)',
  {pages:[Object.assign(VSHEET(VR),{lab:'แผ่น A4 + ถุง'}),Object.assign(cl(VHOW),{lab:'วิธีทำ'})]},
  [{p:0,x:580,y:60,t:'ตรายางช่องหมาย ประทับ<b>มุมขวาบนของกระดาษ A4</b> — ไม่ประทับบนถุง · ช่อง “เอกสารหมาย” เขียน <b>วล.๑</b> (วัตถุพยานจำเลย)'},
-  {p:0,x:45,y:330,t:'บรรยายไฟล์: ชื่อไฟล์ วันเวลาที่บันทึก ความยาว และสิ่งที่จะพิสูจน์ — ศาลและอีกฝ่ายรู้ว่าต้องดูตรงไหน'},
-  {p:0,x:45,y:640,t:'ถุงซิปล็อกเย็บลวดที่<b>ขอบล่าง</b> ห้ามเย็บทะลุแฟลชไดรฟ์ · ไม่ปิดเทป ไม่เย็บปากถุง — ต้องเปิดหยิบมาเปิดคลิปตอนถามพยาน'}]);
+  {p:0,x:45,y:330,t:'ถุงซิปล็อกเย็บลวดที่<b>ขอบล่าง</b> ห้ามเย็บทะลุแฟลชไดรฟ์ · ไม่ปิดเทป ไม่เย็บปากถุง — ต้องเปิดหยิบมาเปิดคลิปตอนถามพยาน'}]);
 regG('📌 ความรู้ทนาย','P03','วัตถุพยาน วจ. / วล. — ส่งแฟลชไดรฟ์คลิปวิดีโอ (แนบ A4 + ถุงซิปล็อก + ตรายาง)','ทนายความผู้อ้างส่ง · ผู้พิพากษาลงชื่อในช่องหมาย','วจ. = วัตถุพยานโจทก์ · วล. = วัตถุพยานจำเลย — ตัวอย่างแผ่น A4 พร้อมวิธีทำทีละขั้น',
  {pages:[Object.assign(VSHEET(Object.assign({},VR,{head:'วัตถุพยานโจทก์',mk:'วจ.๑',party:'โจทก์',title:'แฟลชไดรฟ์บันทึกภาพเคลื่อนไหวจากกล้องวงจรปิด',src:'กล้องวงจรปิดของร้านค้าบริเวณทางแยกที่เกิดเหตุ (ได้รับจากเจ้าของร้าน)',files:'๑. <b>CCTV_CAM2_0812.mp4</b> บันทึก ๕ ม.ค. ๒๕๖๙ เวลา ๐๘.๑๒ น. ความยาว ๓ นาที',proof:'ลำดับเหตุการณ์ขณะรถชนกัน',other:'จำเลย',role:'พนักงานอัยการ / ทนายโจทก์',lawyer:'ผู้อ้างส่งฝ่ายโจทก์'})),{lab:'ตัวอย่าง วจ.'}),Object.assign(cl(VHOW),{lab:'วิธีทำ'})]},
  [{p:0,x:580,y:60,t:'วัตถุพยานฝ่ายโจทก์ → <b>วจ.</b> · ฝ่ายจำเลย → <b>วล.</b> — นับเลขแยกจากเอกสาร จ./ล.'}]);
