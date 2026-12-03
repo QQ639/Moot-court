@@ -380,11 +380,19 @@ kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-
  body.printing #docOv .ovpage{width:210mm!important;height:297mm!important;box-shadow:none!important;outline:none!important;margin:0!important}
  body.printing .nbx:empty::before{content:''}
  body.printall>*:not(#printAll){display:none!important}
- body.printall #printAll{display:block!important}
+ body.printall #printAll{display:block!important;position:static!important;overflow:visible!important;background:#fff!important}
+ body.printall #printAll .pbar{display:none!important}
+ body.printall #printAll .ppages{display:block!important;padding:0!important}
  #printAll .fpage{width:210mm!important;height:297mm!important;max-width:none!important;box-shadow:none!important;margin:0!important;page-break-after:always;break-after:page}
  #printAll .fpage:last-child{page-break-after:auto;break-after:auto}
  #printAll .pin{display:none!important}}
 #printAll{display:none}
+#printAll.show{display:block;position:fixed;inset:0;z-index:9999;overflow:auto;background:#5a5a5a}
+#printAll .pbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#1d2a3f;color:#fff}
+#printAll .pbar .sp{flex:1}#printAll .phelp{flex-basis:100%;font-size:13px;opacity:.85}
+#printAll .ppages{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
+#printAll .ppages .fpage{width:min(210mm,96vw);flex:none}
+body.pprev{overflow:hidden}
 
 /* ===== จอใหญ่: หัวเล็ก · หน้าไม่เลื่อนทั้งหน้า · ภาพซ้ายอยู่นิ่ง · เลื่อนเฉพาะคอลัมน์ขวา ===== */
 @media(min-width:921px){
@@ -4485,10 +4493,21 @@ function printOv(){if(document.activeElement)document.activeElement.blur();docum
 /* พิมพ์ / บันทึก PDF ทั้งฉบับ (ทุกหน้า) */
 function printAll(id){id=id||docId;const D=DOCLIB[id];if(!D)return;if(document.activeElement)document.activeElement.blur();
  let box=$('#printAll');if(!box){box=document.createElement('div');box.id='printAll';document.body.appendChild(box)}
- const sv=docId;docId=id;box.innerHTML=D.pages.map((p,i)=>`<div class="fpage${p.html?' htmlpg':''}">${pageHTML(i,false)}${(ANN[id+':'+i]||[]).map(a=>`<div class="ann" style="left:${(a.x/595*100).toFixed(2)}%;top:${(a.y/842*100).toFixed(2)}%">${escH(a.t)}</div>`).join('')}</div>`).join('');docId=sv;
- const t0=document.title;document.title=(D.n+(D.short?' — '+D.short:'')).replace(/[\\/:*?"<>|📋📄]/g,'').trim();
- document.body.classList.add('printall');fitFl(box);
- setTimeout(()=>{window.print();setTimeout(()=>{document.body.classList.remove('printall');document.title=t0;box.innerHTML=''},400)},250)}
+ const sv=docId;docId=id;const pages=D.pages.map((p,i)=>`<div class="fpage${p.html?' htmlpg':''}">${pageHTML(i,false)}${(ANN[id+':'+i]||[]).map(a=>`<div class="ann" style="left:${(a.x/595*100).toFixed(2)}%;top:${(a.y/842*100).toFixed(2)}%">${escH(a.t)}</div>`).join('')}</div>`).join('');docId=sv;
+ const ttl=(D.n+(D.short?' — '+D.short:'')).replace(/[\\/:*?"<>|📋📄]/g,'').trim();
+ box.dataset.t=ttl;
+ box.innerHTML=`<div class="pbar"><b>🖨️ ${escH(ttl)} · ${D.pages.length} หน้า</b><span class="sp"></span><button class="b primary" onclick="doPrint()">🖨️ พิมพ์ / บันทึกเป็น PDF</button><button class="b" onclick="dlPrint()">⬇️ ดาวน์โหลดไฟล์</button><button class="b" onclick="closePrint()">✕ ปิด</button><div class="phelp">กด “พิมพ์” แล้วเลือกเครื่องพิมพ์ <b>“บันทึกเป็น PDF / Save as PDF”</b> · ถ้ากดแล้วไม่มีหน้าต่างพิมพ์ (เช่นเปิดในหน้าตัวอย่างไฟล์ของแอป) ให้กด <b>“ดาวน์โหลดไฟล์”</b> แล้วเปิดไฟล์ที่ได้ใน Chrome / Safari — หน้าต่างพิมพ์จะขึ้นเอง</div></div><div class="ppages">${pages}</div>`;
+ box.classList.add('show');document.body.classList.add('pprev');fitFl(box);box.scrollTop=0}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('pprev'))closePrint()});
+function closePrint(){const b=$('#printAll');if(b){b.classList.remove('show');b.innerHTML=''}document.body.classList.remove('pprev','printall')}
+function doPrint(){const b=$('#printAll');const t0=document.title;document.title=b.dataset.t||t0;document.body.classList.add('printall');
+ const done=()=>{document.body.classList.remove('printall');document.title=t0;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
+ try{window.print()}catch(e){done();alert('เบราว์เซอร์นี้ไม่อนุญาตให้พิมพ์ — กด “ดาวน์โหลดไฟล์” แล้วเปิดใน Chrome / Safari');}setTimeout(done,60000)}
+function dlPrint(){const b=$('#printAll');const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
+ const html=`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escH(b.dataset.t||'เอกสาร')}</title>${[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.outerHTML).join('')}<style>${css}
+body{margin:0;background:#666}.sheet{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}.sheet .fpage{width:min(210mm,100%);flex:none}
+@media print{body{background:#fff}.sheet{padding:0;gap:0;display:block}.sheet .fpage{width:210mm!important;height:297mm!important;box-shadow:none!important;margin:0!important;break-after:page;page-break-after:always}.sheet .fpage:last-child{break-after:auto;page-break-after:auto}.pin{display:none!important}}@page{size:A4;margin:0}</style></head><body><div class="sheet">${b.querySelector('.ppages').innerHTML}</div><script>window.onload=()=>setTimeout(()=>print(),600)<\/script></body></html>`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(b.dataset.t||'เอกสาร').slice(0,80)+'.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 function printSum(){const k=curSum();if(k)printAll(k)}
 renderFormBox();
 function gotoKit(){location.hash='#docs';$('#kitBox').open=true;setTimeout(()=>$('#kitBox').scrollIntoView(),60)}
