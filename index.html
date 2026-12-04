@@ -235,6 +235,20 @@ details#lessonBox summary::-webkit-details-marker{display:none}
 .stamp-pick.used{opacity:.45}
 .desk{background:#5b4632;border-radius:14px;padding:18px;display:flex;justify-content:center;align-items:flex-start}
 .paper{position:relative;width:100%;max-width:520px;aspect-ratio:210/297;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:clamp(9px,1.5vw,13px);line-height:1.5;padding:7% 8%;cursor:crosshair;overflow:hidden;user-select:none}
+.paper.wide4{max-width:1000px;aspect-ratio:478/297;padding:0;background:transparent;box-shadow:none;overflow:visible}
+.lab2 .paper.wide4{max-width:min(1000px,calc((100vh - 110px)*478/297))}
+#exhibits .lab2 .paper.wide4{max-width:min(100%,calc((100cqh - 20px)*478/297))}
+.paper .pg4{position:absolute;left:56.07%;top:0;width:43.93%;height:100%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);padding:7% 6%;box-sizing:border-box}
+.paper.folded .pg4{clip-path:polygon(0 0,100% 0,100% 68.75%,0 43.74%)}
+.paper .pg4 .c4{position:absolute;left:2%;bottom:2%;font-size:.7em;color:#bbb}
+.paper .fold4,.paper .stack4{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.paper.wide4 .pg4,.paper.wide4 .rectst,.paper.wide4 .fold4{transition:transform .75s ease-in,opacity .75s;transform-origin:56.07% 0}
+.paper.wide4 .pg4{transform-origin:0 0}.paper.wide4 .pg4.flip{transform:perspective(900px) rotateY(-180deg);opacity:.2}
+.paper.wide4 .rectst.flip,.paper.wide4 .fold4.flip{opacity:0}
+#s4strip{position:absolute;left:1.5%;bottom:3%;width:52%;color:#fff;font-size:.95em;cursor:default}#s4strip .s4h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;text-shadow:0 1px 2px #000}
+#s4strip .s4row{display:flex;gap:8px;flex-wrap:wrap}.s4t{text-align:center;font-size:12px}
+.s4p{position:relative;width:74px;aspect-ratio:280/297}.s4p .pg{position:absolute;left:0;top:0;width:75%;height:100%;background:#fff;clip-path:polygon(0 0,100% 0,100% 68.75%,0 43.74%)}
+.s4p .fold4{position:absolute;inset:0;width:100%;height:100%}.s4m{position:absolute;right:28%;top:8%;font-weight:700;color:var(--red);font-size:12px}
 .paper.spread{max-width:900px;aspect-ratio:420/297;padding:0;background:transparent;box-shadow:none;font-size:clamp(7px,1vw,11.5px)}
 .pg{position:absolute;top:0;bottom:0;width:49.3%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);padding:4% 4.5%}
 .pg .pn{position:absolute;bottom:2%;left:0;right:0;text-align:center;color:#999}
@@ -264,6 +278,14 @@ details#lessonBox summary::-webkit-details-marker{display:none}
 .xbox{border:2px solid #222;background:rgba(255,255,255,.85);display:flex;flex-direction:column;width:100%;height:100%}
 .xbox>div{flex:1;border-bottom:1px solid #888;display:flex;align-items:center;padding:0 3%;color:#555;font-size:.85em}
 .xbox>div:last-child{border:0}
+.xbox .xct{color:#1d1a16;font-weight:700;letter-spacing:.02em}
+.xcrow{display:flex;width:100%;min-width:0;align-items:baseline;white-space:nowrap;font-family:Sarabun,sans-serif;font-size:.8em}
+.xcrow u{flex:none}
+.xcrow u{text-decoration:none;color:#555}
+.xcrow i{display:inline-block;font-style:normal;border-bottom:1px dotted #777;height:1.05em;margin:0 .1em;text-align:center;min-width:0;overflow:visible}
+.xcrow.fill u{visibility:hidden}.xcrow.fill i,.xcrow.mini i{border-color:transparent}.xcrow i b{font-family:Charm,cursive;color:var(--blue);font-weight:400;font-size:1.12em;line-height:1;white-space:nowrap}
+.xcrow.mini u{color:inherit}.xcrow.mini{width:auto;display:inline-flex}.xcrow.mini i{flex:none!important;margin:0 .3em}
+.xf.xcf{justify-content:flex-start;padding:0 3%;font-size:.85em;width:100%;box-sizing:border-box}
 .xf{display:flex;align-items:center;justify-content:flex-end;padding-right:3%;font-family:Charm,cursive;color:var(--blue);font-size:1em;white-space:nowrap}
 .xf.mk{color:var(--red);font-family:Sarabun;font-weight:700;font-size:1.35em}
 .xf.dt{font-family:Sarabun;font-weight:700;color:var(--ink2);font-size:.82em}
@@ -2306,7 +2328,13 @@ let simKey='';
 const STG=['ซักถาม','ถามค้าน','ถามติง','ศาลถาม'];
 function stageBar(g){if(!g)return '';if(!STG.includes(g))return `<div class="stg"><span class="on">${g}</span></div>`;
  return `<div class="stg">${STG.map((x,i)=>`<span class="${x===g?'on':''}">${th(i+1)}. ${x}</span>`).join('<i>›</i>')}</div>`}
-function exMini(e){return `<div class="exm"><div><span>ศาล</span><b class="v">จังหวัดตัวอย่าง</b></div><div><span>คดีหมายเลขดำที่</span><b class="v">${e.case}</b></div><div class="mk2"><span>เอกสารหมาย</span><b class="v">${e.mark} <small style="font-size:.6em">(รวม ${e.pg||"๑"} แผ่น)</small></b></div><div><span>ผู้อ้างส่ง</span><b class="v">${e.party}</b></div><div><span>ผู้พิพากษา</span><b class="v" style="color:#7a1f1f">(ลายมือชื่อผู้พิพากษา)</b></div><div><span>วันที่</span><b class="dt">${thDate}</b></div></div><br><span class="golab" data-lab="${e.lab}">✋ ไปฝึกปั๊มหมาย ${e.mark.slice(0,2)} ด้วยตัวเอง ➜</span>`}
+/* แถวที่ ๒ ของตรายางช่องหมาย: คดี....หมายเลข....ที่ ....../๒๕.... */
+function caseParts(c){c=String(c||'');const m=c.match(/^(\S+?)\.?\s*([^/]+)\/(?:๒๕)?(\S+)$/);const pre=m?m[1]:'';
+ return {k:/^(อ|ย|ยอ)/.test(pre)?'อาญา':'แพ่ง',n:m?m[2].replace(/^\./,''):c,y:m?m[3].replace(/^๒๕/,''):''}}
+function CROW(c,fill){const v=fill?caseParts(c):null,u=t=>`<u>${t}</u>`;
+ return `<span class="xcrow${fill?' fill':''}">${u('คดี')}<i style="flex:2 1 0">${v?`<b>${v.k}</b>`:''}</i>${u('หมายเลข')}<i style="flex:1.4 1 0">${v?'<b>ดำ</b>':''}</i>${u('ที่')}<i style="flex:2.6 1 0">${v?`<b>${v.n}</b>`:''}</i>${u('/๒๕')}<i style="flex:1.8 1 0;text-align:left">${v?`<b>${v.y}</b>`:''}</i></span>`}
+const XCOURT='ศาลจังหวัดตัวอย่าง';
+function exMini(e){return `<div class="exm"><div><span>${XCOURT}</span></div><div>${CROW(e.case,1).replace('xcrow fill','xcrow mini')}</div><div class="mk2"><span>เอกสารหมาย</span><b class="v">${e.mark} <small style="font-size:.6em">(รวม ${e.pg||"๑"} แผ่น)</small></b></div><div><span>ผู้อ้างส่ง</span><b class="v">${e.party}</b></div><div><span>ผู้พิพากษา</span><b class="v" style="color:#7a1f1f">(ลายมือชื่อผู้พิพากษา)</b></div><div><span>วันที่</span><b class="dt">${thDate}</b></div></div><br><span class="golab" data-lab="${e.lab}">✋ ไปฝึกปั๊มหมาย ${e.mark.slice(0,2)} ด้วยตัวเอง ➜</span>`}
 function renderSim(full){setTimeout(updDragBtn,0);{const og=document.getElementById('objGuide');if(og)og.style.display=(mode==='sim'&&cur&&cur.steps.some(s=>s.o||['ซักถาม','ถามค้าน','ถามติง','ศาลถาม'].includes(s.g)))?'':'none'}
   const SS=simState(),key=SS.bg+'|'+JSON.stringify(SS.props)+'|'+Object.keys(SS.pos).join(',');
   if(full||key!==simKey){simKey=key;$('#court').innerHTML=svgCourt({use:Object.keys(SS.pos),labels:cur.labels,pos:SS.pos,sideP:cur.sideP,sideD:cur.sideD,detained:cur.detained,bg:SS.bg,props:SS.props,vb:SS.bg!=='court'?fitVB(SS.bg):null});bindNodes(cur.labels);bindSimDrag();
@@ -2801,36 +2829,43 @@ const S={
  cancel:{n:'ขีดฆ่าอากรแสตมป์',who:'ผู้มอบอำนาจ/ทนาย',ic:'✖️',html:()=>`<div class="cancel"><span style="position:absolute;top:36%;left:4%">${thDate}</span></div>`,r:'0deg',after:['duty'],ex:'อากรต้องขีดฆ่า มิฉะนั้นถือว่ายังไม่เสียอากร ใช้เป็นพยานหลักฐานในคดีแพ่งไม่ได้จนกว่าจะเสียให้ถูกต้อง'},
  seal:{n:'ลายมือชื่อกรรมการ + ตราบริษัท',who:'ผู้มอบอำนาจ',ic:'🔴',html:()=>`<div style="display:flex;gap:6px;align-items:center"><div class="sb">สมชาย ตัวอย่าง<br>กรรมการผู้มีอำนาจ</div><div class="seal">ตรา<br>บริษัท</div></div>`,r:'-2deg',ex:'ลงชื่อโดยกรรมการผู้มีอำนาจตามหนังสือรับรอง และประทับตราถ้าหนังสือรับรองกำหนดไว้'},
  /* exhibit marking */
- xbox:{rect:1,n:'ประทับตรายางช่องหมายเอกสาร (ว่าง)',who:'ทนายความ (ก่อนเข้าห้อง)',ic:'🔲',html:()=>`<div class="xbox"><div>ศาล</div><div>คดีหมายเลขดำที่</div><div>เอกสารหมาย</div><div>ผู้อ้างส่ง</div><div>ผู้พิพากษา</div><div>วันที่</div></div>`,ex:'ประทับที่<b>มุมขวาบนของแผ่นแรก</b> ในที่ว่าง <b>ห้ามทับ</b>ข้อความ ลายมือชื่อ หรือตราของเอกสาร — ถ้าไม่มีที่ว่างจริง ๆ ให้ใช้ด้านหลังหรือขอบกระดาษตามแนวปฏิบัติของศาล'},
- xcourt:{rect:1,fld:0,n:'เขียนชื่อศาล',who:'ทนายความ',ic:'🏛️',html:P=>`<div class="xf">จังหวัดตัวอย่าง</div>`,after:['xbox'],ex:'เขียนชื่อศาลให้ตรงกับศาลที่พิจารณา'},
- xcase:{rect:1,fld:1,n:'เขียนเลขคดีหมายเลขดำ',who:'ทนายความ',ic:'🔢',html:P=>`<div class="xf">${P.case}</div>`,after:['xbox'],ex:'เลขคดีกันเอกสารสลับสำนวน โดยเฉพาะเมื่อมีหลายคดีในวันเดียวกัน'},
- xmark:{rect:1,fld:2,n:'เขียนเลขหมาย + จำนวนแผ่น (เช่น จ.๒ รวม ๒ แผ่น)',who:'ตามคำสั่งศาล',ic:'🅹',html:P=>`<div class="xf mk">${P.L}.${P.no}<small style="font-size:.55em;margin-left:.4em">(รวม ๒ แผ่น)</small></div>`,after:['xcourt','xcase'],ex:'เขียนเลขหมายตามที่ศาลกำหนด <b>พร้อมจำนวนแผ่นทั้งหมด</b> เช่น “จ.๒ (รวม ๒ แผ่น)” เพื่อกันแผ่นหลุดหรือขาดหาย · เขียน<b>หลังศาลสั่งรับและกำหนดเลข</b>เท่านั้น ห้ามเขียนล่วงหน้า · ตัวอักษรตามฝ่ายที่อ้าง: จ. โจทก์ · ล. จำเลย · ร. ผู้ร้อง · ค. ผู้คัดค้าน'},
+ xbox:{rect:1,n:'ประทับตรายางช่องหมายเอกสาร (ว่าง)',who:'ทนายความ (ก่อนเข้าห้อง)',ic:'🔲',html:()=>`<div class="xbox"><div class="xct">${XCOURT}</div><div>${CROW()}</div><div>เอกสารหมาย</div><div>ผู้อ้างส่ง</div><div>ผู้พิพากษา</div><div>วันที่</div></div>`,ex:'ประทับที่<b>มุมขวาบนของแผ่นแรก</b> ในที่ว่าง <b>ห้ามทับ</b>ข้อความ ลายมือชื่อ หรือตราของเอกสาร — ถ้าไม่มีที่ว่างจริง ๆ ให้ใช้ด้านหลังหรือขอบกระดาษตามแนวปฏิบัติของศาล'},
+ xcase:{rect:1,fld:1,n:'เติมคดี (อาญา/แพ่ง) · หมายเลข (ดำ) · ที่ ..../๒๕..',who:'ทนายความ',ic:'🔢',html:P=>`<div class="xf xcf">${CROW(P.case,1)}</div>`,after:['xbox'],ex:'เลขคดีกันเอกสารสลับสำนวน โดยเฉพาะเมื่อมีหลายคดีในวันเดียวกัน'},
+ xmark:{rect:1,fld:2,n:'เขียนเลขหมาย + จำนวนแผ่น (เช่น จ.๒ รวม ๒ แผ่น)',who:'ตามคำสั่งศาล',ic:'🅹',html:P=>`<div class="xf mk">${P.L}.${P.no}<small style="font-size:.55em;margin-left:.4em">(รวม ๒ แผ่น)</small></div>`,after:['xcase'],ex:'เขียนเลขหมายตามที่ศาลกำหนด <b>พร้อมจำนวนแผ่นทั้งหมด</b> เช่น “จ.๒ (รวม ๒ แผ่น)” เพื่อกันแผ่นหลุดหรือขาดหาย · เขียน<b>หลังศาลสั่งรับและกำหนดเลข</b>เท่านั้น ห้ามเขียนล่วงหน้า · ตัวอักษรตามฝ่ายที่อ้าง: จ. โจทก์ · ล. จำเลย · ร. ผู้ร้อง · ค. ผู้คัดค้าน'},
  xparty:{rect:1,fld:3,n:'เขียนผู้อ้างส่ง',who:'ทนายความ',ic:'👤',html:P=>`<div class="xf">${P.party}</div>`,after:['xmark'],ex:'ระบุเฉพาะ<b>ฝ่ายที่อ้างส่ง</b> เช่น โจทก์ / จำเลย / ผู้ร้อง / ผู้คัดค้าน / โจทก์ร่วม — ต้องสอดคล้องกับตัวอักษรหมาย (จ./ล./ร./ค./จร.)'},
  xjudge:{rect:1,fld:4,n:'ผู้พิพากษาลงชื่อ',who:'ผู้พิพากษาเท่านั้น — ทนายห้ามเซ็น',ic:'⚖️',html:P=>`<div class="xf jsig">(ลายมือชื่อผู้พิพากษา)</div>`,after:['xmark'],ex:'ช่องนี้<b>ผู้พิพากษาเป็นผู้ลงลายมือชื่อ</b>เมื่อรับเอกสารเข้าสำนวน — ทนายความ เจ้าหน้าที่ หรือพยาน <b>ห้ามเซ็นแทนเด็ดขาด</b> ทนายมีหน้าที่ยื่นเอกสารให้ศาลลงชื่อเท่านั้น'},
  xdate:{rect:1,fld:5,n:'ประทับตราวันที่ (ใต้ชื่อผู้พิพากษา)',who:'ทนาย/เจ้าหน้าที่',ic:'📅',html:P=>`<div class="xf dt"><span>${thDate}</span></div>`,after:['xjudge'],ex:'ประทับตราวันที่ใน<b>บรรทัดใต้ลายมือชื่อผู้พิพากษา</b> (ไม่ต้องลงเวลา) — ระวังอย่าประทับทับลายมือชื่อ และไม่ประทับก่อนที่ผู้พิพากษาจะลงชื่อ'},
  vbag:{rect:1,n:'ใส่แฟลชไดรฟ์ในถุงซิปล็อก แล้วเย็บลวด ๒ จุดติดกระดาษ A4',who:'ทนายความ (ก่อนยื่น)',ic:'🧷',html:P=>ZIPBAG('ว'+P.L+'. ....',{sm:1,no:P.case,sig:' '}),ex:'เย็บลวดที่<b>ขอบล่างของถุง</b> ๒ จุด ให้ถุงติดแน่นกับกระดาษ A4 — <b>ห้ามเย็บทะลุตัวแฟลชไดรฟ์</b> · <b>ไม่ติดเทปปิดปากถุง ไม่เย็บปากถุง</b> เพราะต้องเปิดหยิบแฟลชไดรฟ์ไปเปิดคลิปขณะถามพยาน · บนตัวแฟลชไดรฟ์ติดป้ายเลขคดีไว้ก่อน'},
- vbox:{rect:1,n:'ประทับตรายางช่องหมายเอกสาร (บนกระดาษ A4 มุมขวาบน)',who:'ทนายความ (ก่อนเข้าห้อง)',ic:'🔲',html:()=>`<div class="xbox"><div>ศาล</div><div>คดีหมายเลขดำที่</div><div>เอกสารหมาย</div><div>ผู้อ้างส่ง</div><div>ผู้พิพากษา</div><div>วันที่</div></div>`,ex:'ประทับที่<b>มุมขวาบนของกระดาษ A4</b> ที่ถุงเย็บติดอยู่ — <b>ไม่ประทับบนถุง</b> (หมึกไม่ติด เลือน และปิดบังวัตถุพยาน)'},
- vcourt:{rect:1,fld:0,n:'เขียนชื่อศาล',who:'ทนายความ',ic:'🏛️',html:P=>`<div class="xf">จังหวัดตัวอย่าง</div>`,after:['vbox'],ex:'เขียนชื่อศาลที่พิจารณาคดี'},
- vcase:{rect:1,fld:1,n:'เขียนเลขคดีหมายเลขดำ',who:'ทนายความ',ic:'🔢',html:P=>`<div class="xf">${P.case}</div>`,after:['vbox'],ex:'เลขคดีต้องตรงกับป้ายบนตัวแฟลชไดรฟ์'},
- vmark:{rect:1,fld:2,n:'เขียนหมายวัตถุพยาน (วจ. / วล.) + จำนวน',who:'ตามคำสั่งศาล',ic:'🅥',html:P=>`<div class="xf mk">ว${P.L}.๑</div>`,after:['vcourt','vcase'],ex:'เขียนเช่น <b>วล.๑</b> (ถ้าช่องพอ ต่อท้ายจำนวน “แฟลชไดรฟ์ ๑ อัน”) · <b>วัตถุพยาน</b>ใช้ “ว” นำหน้า: <b>วจ.</b> = วัตถุพยานโจทก์ · <b>วล.</b> = วัตถุพยานจำเลย — นับเลขแยกจากเอกสาร จ./ล. · เขียน<b>หลังศาลรับและกำหนดเลข</b> แล้วเขียนหมายเดียวกันบนป้ายแฟลชไดรฟ์ด้วย'},
+ vbox:{rect:1,n:'ประทับตรายางช่องหมายเอกสาร (บนกระดาษ A4 มุมขวาบน)',who:'ทนายความ (ก่อนเข้าห้อง)',ic:'🔲',html:()=>`<div class="xbox"><div class="xct">${XCOURT}</div><div>${CROW()}</div><div>เอกสารหมาย</div><div>ผู้อ้างส่ง</div><div>ผู้พิพากษา</div><div>วันที่</div></div>`,ex:'ประทับที่<b>มุมขวาบนของกระดาษ A4</b> ที่ถุงเย็บติดอยู่ — <b>ไม่ประทับบนถุง</b> (หมึกไม่ติด เลือน และปิดบังวัตถุพยาน)'},
+ vcase:{rect:1,fld:1,n:'เติมคดี (อาญา/แพ่ง) · หมายเลข (ดำ) · ที่ ..../๒๕..',who:'ทนายความ',ic:'🔢',html:P=>`<div class="xf xcf">${CROW(P.case,1)}</div>`,after:['vbox'],ex:'เลขคดีต้องตรงกับป้ายบนตัวแฟลชไดรฟ์'},
+ vmark:{rect:1,fld:2,n:'เขียนหมายวัตถุพยาน (วจ. / วล.) + จำนวน',who:'ตามคำสั่งศาล',ic:'🅥',html:P=>`<div class="xf mk">ว${P.L}.๑</div>`,after:['vcase'],ex:'เขียนเช่น <b>วล.๑</b> (ถ้าช่องพอ ต่อท้ายจำนวน “แฟลชไดรฟ์ ๑ อัน”) · <b>วัตถุพยาน</b>ใช้ “ว” นำหน้า: <b>วจ.</b> = วัตถุพยานโจทก์ · <b>วล.</b> = วัตถุพยานจำเลย — นับเลขแยกจากเอกสาร จ./ล. · เขียน<b>หลังศาลรับและกำหนดเลข</b> แล้วเขียนหมายเดียวกันบนป้ายแฟลชไดรฟ์ด้วย'},
  vparty:{rect:1,fld:3,n:'เขียนผู้อ้างส่ง',who:'ทนายความ',ic:'👤',html:P=>`<div class="xf">${P.party}</div>`,after:['vmark'],ex:'ฝ่ายที่อ้างส่ง ต้องสอดคล้องกับตัวอักษร วจ. (โจทก์) / วล. (จำเลย)'},
  vjudge:{rect:1,fld:4,n:'ผู้พิพากษาลงชื่อ',who:'ผู้พิพากษาเท่านั้น — ทนายห้ามเซ็น',ic:'⚖️',html:P=>`<div class="xf jsig">(ลายมือชื่อผู้พิพากษา)</div>`,after:['vmark'],ex:'ผู้พิพากษาลงชื่อเมื่อรับวัตถุพยานเข้าสำนวน — ทนายห้ามเซ็นแทน'},
  vdate:{rect:1,fld:5,n:'ประทับตราวันที่ (ใต้ชื่อผู้พิพากษา)',who:'ทนาย/เจ้าหน้าที่',ic:'📅',html:P=>`<div class="xf dt"><span>${thDate}</span></div>`,after:['vjudge'],ex:'ประทับวันที่ใต้ลายมือชื่อผู้พิพากษา ไม่ทับลายมือชื่อ'},
+ s4box:{rect:1,n:'ประทับตรายางช่องหมายเอกสาร (มุมขวาบน)',who:'ทนายความ',ic:'🔲',html:()=>`<div class="xbox"><div class="xct">${XCOURT}</div><div>${CROW()}</div><div>เอกสารหมาย</div><div>ผู้อ้างส่ง</div><div>ผู้พิพากษา</div><div>วันที่</div></div>`,ex:'ประทับที่มุมขวาบนของแผ่นแรกของเอกสารแต่ละฉบับ'},
+ s4case:{rect:1,fld:1,n:'เติมคดี (แพ่ง) · หมายเลข (ดำ) · ที่ ..../๒๕..',who:'ทนายความ',ic:'🔢',html:P=>`<div class="xf xcf">${CROW('พ.๑๒๓/๒๕๖๙',1)}</div>`,after:['s4box'],ex:'ทุกฉบับใช้เลขคดีเดียวกัน'},
+ s4mark:{rect:1,fld:2,n:'เขียนหมาย จ. ตามลำดับ + จำนวนแผ่น',who:'ทนายความ (ตามลำดับที่จะอ้าง)',ic:'🅹',html:()=>`<div class="xf mk">จ.${th(s4i+1)}</div>`,after:['s4case'],ex:'เรียงเลขต่อกัน จ.๑ → จ.๒ → จ.๓ → จ.๔ ตามลำดับที่จะอ้างส่ง — ศาลจะยืนยันเลขเมื่อรับเข้าสำนวน'},
+ s4party:{rect:1,fld:3,n:'เขียนผู้อ้างส่ง',who:'ทนายความ',ic:'👤',html:()=>`<div class="xf">โจทก์</div>`,after:['s4mark'],ex:'ผู้อ้างส่ง = โจทก์ (สอดคล้องกับอักษร จ.)'},
+ s4date:{rect:1,fld:5,n:'ประทับตราวันที่ (เว้นช่องผู้พิพากษาไว้)',who:'ทนายความ',ic:'📅',html:()=>`<div class="xf dt"><span>${thDate}</span></div>`,after:['s4party'],ex:'ประทับวันที่ได้เลย — <b>ช่อง “ผู้พิพากษา” เว้นว่างไว้</b> ให้ผู้พิพากษาลงชื่อเอง'},
+ s4fold:{rect:1,n:'พับมุมล่างซ้าย ขึ้นไปจรดกึ่งกลางขอบบน',who:'ทนายความ',ic:'📐',html:()=>`<div></div>`,after:['s4date'],ex:'พับมุมล่างซ้ายไปจรด<b>กึ่งกลางขอบบน</b> → ปลายกระดาษยื่นออกด้านขวาเป็น<b>รูปสามเหลี่ยม</b> เป็นที่สังเกตให้ผู้พิพากษาเปิดลงชื่อในช่อง “ผู้พิพากษา” · จากนั้น<b>พลิกแผ่นไปอีกฝั่ง</b> (ยังติดหมุดมุมบนซ้ายในสำนวนเดิม) แล้วปั๊มฉบับต่อไป'},
  xlawsig:{trap:1,n:'ลายมือชื่อทนาย',who:'ทนายความ',ic:'✍️',html:()=>`<div class="sb">ทนาย ตัวอย่าง</div>`,ex:''},
 };
 const DOCS={
- exhibit:{n:'เอกสารที่อ้างส่งศาล (หมาย จ./ล./ร./ค./จร.)',spread:1,stamps:['xbox','xcourt','xcase','xmark','xparty','xjudge','xdate'],extra:['xlawsig'],
-   zones:{xbox:BOX,xcourt:row(0),xcase:row(1),xmark:row(2),xparty:row(3),xjudge:row(4),xdate:row(5)},
+ exhibit:{n:'เอกสารที่อ้างส่งศาล (หมาย จ./ล./ร./ค./จร.)',spread:1,stamps:['xbox','xcase','xmark','xparty','xjudge','xdate'],extra:['xlawsig'],
+   zones:{xbox:BOX,xcase:row(1),xmark:row(2),xparty:row(3),xjudge:row(4),xdate:row(5)},
    body:P=>`<div class="pg" style="left:0"><div style="font-size:.85em;color:#555;width:34%">${P.head}</div>
      <div style="height:35%"></div><div class="t">${P.title}</div>
      <p>${P.body}</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
      <p style="margin-top:1%">${P.sig}</p><div class="pn">แผ่นที่ ๑/๒</div></div>
      <div class="pg" style="left:50.7%"><div style="height:12%"></div><p>(ต่อ) …</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
      <p style="margin-top:8%">ลงชื่อ ................ พยาน</p><div class="pn">แผ่นที่ ๒/๒</div></div>`},
- video:{n:'วัตถุพยาน — แฟลชไดรฟ์คลิปวิดีโอ (หมาย วจ./วล.)',stamps:['vbag','vbox','vcourt','vcase','vmark','vparty','vjudge','vdate'],
-   zones:{vbox:[50,2.5,47,22],vcourt:[50,2.5,47,3.67],vcase:[50,6.17,47,3.67],vmark:[50,9.83,47,3.67],vparty:[50,13.5,47,3.67],vjudge:[50,17.17,47,3.67],vdate:[50,20.83,47,3.67],vbag:[20,57,60,30]},
+ video:{n:'วัตถุพยาน — แฟลชไดรฟ์คลิปวิดีโอ (หมาย วจ./วล.)',stamps:['vbag','vbox','vcase','vmark','vparty','vjudge','vdate'],
+   zones:{vbox:[38,2.5,59,22],vcase:[38,6.17,59,3.67],vmark:[38,9.83,59,3.67],vparty:[38,13.5,59,3.67],vjudge:[38,17.17,59,3.67],vdate:[38,20.83,59,3.67],vbag:[20,57,60,30]},
    body:P=>`<div style="position:absolute;left:20%;top:57%;width:60%;height:30%;border:2px dashed #bbb;border-radius:6px;display:grid;place-items:center;color:#bbb;font-size:.85em">(ตำแหน่งเย็บถุงซิปล็อก)</div>
    <div style="position:absolute;left:8%;bottom:4%;font-size:.75em;color:#888">กระดาษ A4 (เปล่า)</div>`},
+ set4:{n:'ชุดเอกสาร ๔ ฉบับ (จ.๑–จ.๔) — ปั๊มทีละฉบับ แล้วพับมุมให้ผู้พิพากษาลงชื่อ',wide4:1,stamps:['s4box','s4case','s4mark','s4party','s4date','s4fold'],
+   zones:{s4box:[77.15,2,21.53,30],s4case:[77.15,7.0,21.53,5.0],s4mark:[77.15,12.0,21.53,5.0],s4party:[77.15,17.0,21.53,5.0],s4date:[77.15,27.0,21.53,5.0],s4fold:[56.07,78,9.67,22]},
+   body:P=>S4BODY()},
  complaint:{n:'คำฟ้อง (หน้าแรก)',stamps:['sign','fee','recv','black','order'],
    zones:{recv:[2,1,40,15],black:[56,1,42,8],fee:[56,9.5,42,8],order:[3,19,94,12],sign:[45,81,52,15]},
    body:()=>`<div class="formbox" style="left:3%;top:19%;width:94%;height:12%">คำสั่ง</div><div style="height:31%"></div><div class="t">คำฟ้อง</div>
@@ -2842,13 +2877,31 @@ const DOCS={
    body:()=>`<div style="height:12%"></div><div class="t">หนังสือมอบอำนาจ</div><p style="text-align:right">วันที่ ${thDate}</p><p>บริษัท ตัวอย่าง จำกัด โดยนายสมชาย ตัวอย่าง กรรมการผู้มีอำนาจ ขอมอบอำนาจให้ นายเอ ตัวอย่าง ฟ้องและดำเนินคดีแทนจนเสร็จคดี ...</p><div class="ln"></div><div class="ln"></div><p style="margin-top:4%">ลงชื่อ .................. ผู้มอบอำนาจ</p><div style="height:9%"></div><p>ลงชื่อ .................. ผู้รับมอบอำนาจ</p>`}
 };
 let doc='exhibit',sel=null,placed=new Set(),showZ=false,hint=false;
+/* ---- ชุดเอกสาร ๔ ฉบับ + การพับมุม ---- */
+let s4i=0,s4judge=false;
+const S4T=[['สัญญาเช่าอาคาร','ข้าพเจ้า นายเอ ตัวอย่าง ผู้ให้เช่า ตกลงให้ นายบี สมมติ เช่าอาคารเลขที่ ๙ ...'],['ใบเสร็จรับเงินค่าเช่า','ได้รับเงินค่าเช่าเดือนมกราคม ๒๕๖๙ จำนวน ๑๕,๐๐๐ บาท ...'],['หนังสือบอกกล่าวทวงถาม','ขอให้ท่านชำระค่าเช่าค้างชำระ จำนวน ๔๕,๐๐๐ บาท ภายใน ๓๐ วัน ...'],['ภาพถ่ายสภาพอาคาร','ภาพถ่ายบริเวณหน้าอาคารเลขที่ ๙ ถ่ายเมื่อวันที่ ...']];
+const FOLD=()=>`<svg class="fold4" viewBox="0 0 478 297" preserveAspectRatio="none"><g transform="translate(268,0)">
+<polygon points="0,129.9 105,0 268.3,132 210,204.2" fill="#f4efe4" stroke="#b9b09d" stroke-width=".8" style="filter:drop-shadow(1.5px 2px 2px rgba(0,0,0,.35))"/>
+<line x1="0" y1="129.9" x2="210" y2="204.2" stroke="#9c927c" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="150" y="105" font-size="9" fill="#9c927c" font-family="Sarabun" text-anchor="middle" transform="rotate(19 150 105)">(ด้านหลังกระดาษที่พับขึ้นมา)</text></g></svg>`;
+/* แผ่นที่ปั๊มเสร็จ: พลิกไปอีกฝั่ง (หมุนรอบขอบซ้าย) — ติดหมุดเดียวที่มุมบนซ้าย */
+function STACK(n,sig){let g='';for(let i=0;i<n;i++){const r=-(n-1-i)*2.2;
+ g+=`<g transform="rotate(${r} 273 8)"><g transform="translate(536,0) scale(-1,1)"><polygon points="268,0 478,0 478,84.9 536.3,132 478,204.2 268,129.9" fill="#fbf8f1" stroke="#a99f8a" stroke-width=".9" style="filter:drop-shadow(-1px 2px 2px rgba(0,0,0,.3))"/><line x1="478" y1="84.9" x2="478" y2="204.2" stroke="#d8d0bf" stroke-width=".6" stroke-dasharray="3 3"/></g>
+ <text x="30" y="${136+i*0}" font-size="10" font-weight="700" fill="#b01212" font-family="Sarabun" text-anchor="middle">จ.${th(i+1)}</text>${sig?`<text x="30" y="148" font-size="7" fill="#2e7d32" font-family="Sarabun" text-anchor="middle">✔ ลงชื่อ</text>`:''}</g>`}
+ return `<svg class="stack4" viewBox="0 0 478 297" preserveAspectRatio="none">${g}${n?`<text x="160" y="40" font-size="9" fill="#8a816e" font-family="Sarabun" text-anchor="middle">ด้านหลังแผ่นที่ปั๊มแล้ว (พลิกมา ${th(n)} แผ่น)</text>`:''}<circle cx="273" cy="8" r="5" fill="#c62828" stroke="#7a1010" stroke-width="1"/><circle cx="271.6" cy="6.6" r="1.5" fill="#fff" opacity=".75"/><text x="281" y="11" font-size="7" fill="#fff" font-family="Sarabun" style="paint-order:stroke" stroke="#5a4632" stroke-width="2">หมุด</text></svg>`}
+function S4BODY(){const t=S4T[s4i]||S4T[3];return `<div class="pg4"><div style="width:40%;font-size:.8em;color:#888">เอกสารฉบับที่ ${th(s4i+1)} / ๔</div><div style="height:30%"></div><div class="t">${t[0]}</div><p>${t[1]}</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><p style="text-align:right">ลงชื่อ ......................</p>
+<div class="c4">มุมล่างซ้าย</div></div>`}
+function renderS4(){let st=$('#s4strip');if(st&&!st.closest('#paper'))st.remove();if(doc!=='set4')return;
+ st=document.createElement('div');st.id='s4strip';$('#paper').appendChild(st);
+ st.innerHTML=`<div class="s4h">📁 สำนวน: ปั๊ม+พับแล้ว ${th(Math.min(s4i,4))}/๔ ฉบับ · ติดหมุดเดียวที่มุมบนซ้าย ${s4i>=4&&!s4judge?'<button class="b primary" onclick="event.stopPropagation();s4Judge()">⚖️ ส่งให้ผู้พิพากษาลงชื่อ</button>':''}${s4judge?' · ✔ ผู้พิพากษาลงชื่อครบ':''}</div>`}
+function s4Judge(){s4judge=true;renderLab();const fb=$('#fb');fb.className='fb ok';fb.innerHTML='⚖️ ผู้พิพากษาเปิดมุมที่พับทีละฉบับ ลงลายมือชื่อในช่อง <b>“ผู้พิพากษา”</b> และประทับวันที่ ครบ ๔ ฉบับ (จ.๑–จ.๔) 🎉<br>มุมที่ยื่นออกมาเป็นสามเหลี่ยม ช่วยให้ศาลหาเอกสารที่ต้องลงชื่อได้ทันที ไม่ตกหล่น';sfx('ok')}
 $('#docSel').innerHTML=Object.entries(DOCS).map(([k,d])=>`<option value="${k}">📄 ${d.n}</option>`).join('');
 $('#docSel').onchange=e=>{doc=e.target.value;resetDoc()};
 $('#partySel').onchange=e=>{party=e.target.value;resetDoc()};
 $('#zoneBtn').onclick=()=>{showZ=!showZ;$('#zoneBtn').textContent=showZ?'🙈 ซ่อนเฉลย':'👁 แสดงเฉลยทั้งหมด';renderLab()};
 $('#hintBtn').onclick=()=>{hint=!hint;$('#hintBtn').textContent=hint?'💡 ปิดการชี้':'💡 ชี้ตำแหน่งขั้นต่อไป';renderLab()};
 $('#resetDoc').onclick=()=>resetDoc();
-function resetDoc(){placed=new Set();sel=null;$('#fb').className='fb';renderLab()}
+function resetDoc(){placed=new Set();sel=null;s4i=0;s4judge=false;$('#fb').className='fb';renderLab()}
 function nextStamp(){const D=DOCS[doc];return D.stamps.find(k=>!placed.has(k)&&(S[k].after||[]).every(a=>placed.has(a)))}
 function renderLab(){
   const D=DOCS[doc],P=PARTY[party];
@@ -2857,9 +2910,20 @@ function renderLab(){
   $('#tray').innerHTML=[...D.stamps,...(D.extra||[])].map(k=>`<button class="stamp-pick ${sel===k?'sel':''} ${placed.has(k)?'used':''}" data-k="${k}"><span class="ic">${S[k].ic}</span> <b>${S[k].n}</b><small>โดย: ${S[k].who}</small></button>`).join('');
   $('#tray').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!placed.has(b.dataset.k)){sel=b.dataset.k;renderLab()}});
   const p=$('#paper'),nx=nextStamp();
-  p.className='paper'+(D.spread?' spread':'')+(showZ?' showz':'')+(hint?' nexthint':'');
+  p.className='paper'+(D.spread?' spread':'')+(D.wide4?' wide4'+(placed.has('s4fold')?' folded':''):'')+(showZ?' showz':'')+(hint?' nexthint':'');
   p.innerHTML=D.body(P)+Object.entries(D.zones).filter(([k])=>!(k==='cancel'&&D.zones.duty)||true).map(([k,z])=>`<div class="lz ${k===nx?'nx':''}" style="left:${z[0]}%;top:${z[1]}%;width:${z[2]}%;height:${z[3]}%">${S[k].n}</div>`).join('');
-  for(const k of D.stamps)if(placed.has(k))put(k,null,null,false);
+  if(D.wide4&&s4i>=4){const Z=D.zones,rw=(i)=>`left:${Z.s4box[0]}%;top:${(Z.s4box[1]+i*Z.s4box[3]/6).toFixed(2)}%;width:${Z.s4box[2]}%;height:${(Z.s4box[3]/6).toFixed(2)}%`;
+   p.innerHTML=s4judge?`<div class="pg4"><div style="width:40%;font-size:.8em;color:#888">ผู้พิพากษาเปิดมุมพับ (ตัวอย่างฉบับ จ.๑)</div><div style="height:30%"></div><div class="t">${S4T[0][0]}</div><p>${S4T[0][1]}</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+    <div class="rectst" style="left:${Z.s4box[0]}%;top:${Z.s4box[1]}%;width:${Z.s4box[2]}%;height:${Z.s4box[3]}%">${S.s4box.html().replace('class="xbox"','class="xbox" style="width:100%;height:100%"')}</div>
+    <div class="rectst" style="${rw(1)};display:flex"><div class="xf xcf" style="width:100%">${CROW('พ.๑๒๓/๒๕๖๙',1)}</div></div>
+    <div class="rectst" style="${rw(2)};display:flex;justify-content:flex-end"><div class="xf mk">จ.๑</div></div>
+    <div class="rectst" style="${rw(3)};display:flex;justify-content:flex-end"><div class="xf">โจทก์</div></div>
+    <div class="rectst" style="${rw(4)};display:flex;justify-content:flex-end"><div class="xf jsig" style="font-size:.7em">(ลายมือชื่อผู้พิพากษา)</div></div>
+    <div class="rectst" style="${rw(5)};display:flex;justify-content:flex-end"><div class="xf dt"><span>${thDate}</span></div></div>`
+   :`<div class="pg4"><div class="t" style="margin-top:30%">✔ ปั๊มและพับครบ ๔ ฉบับ</div><p style="text-align:center">กดปุ่ม “⚖️ ส่งให้ผู้พิพากษาลงชื่อ” ด้านซ้ายล่าง</p></div>`}
+  else for(const k of D.stamps)if(placed.has(k))put(k,null,null,false);
+  if(D.wide4){p.insertAdjacentHTML('afterbegin',STACK(Math.min(s4i,4),s4judge));if(placed.has('s4fold'))p.insertAdjacentHTML('beforeend',FOLD())}
+  renderS4();
   $('#check').innerHTML=D.stamps.map((k,i)=>`<li class="${placed.has(k)?'done':''}"><span class="i">${placed.has(k)?'✔':th(i+1)+'.'}</span>${S[k].n} <span class="muted">(${S[k].who})</span><div class="ex">${S[k].ex}</div></li>`).join('');
 }
 function put(k,x,y,bad){
@@ -2885,7 +2949,10 @@ $('#paper').addEventListener('click',e=>{
   if(x>=z[0]-tol&&x<=z[0]+z[2]+tol&&y>=z[1]-tol&&y<=z[1]+z[3]+tol){
     placed.add(sel);const k=sel;sel=nextStamp()||null;renderLab();sfx('stamp');setTimeout(()=>sfx('ok'),180);
     fb.className='fb ok';fb.innerHTML=`✅ <b>${S[k].n}</b> — ${S[k].ex}`;
-    if(placed.size===D.stamps.length)fb.innerHTML+=`<br><br>🎉 <b>ครบถ้วน!</b> ${doc==='exhibit'?'ลองเปลี่ยน “ฝ่ายที่อ้าง” เป็น ล. / ร. / ค. แล้วทำอีกครั้ง':'ลองเอกสารฉบับอื่นต่อได้'}`;
+    if(D.wide4&&k==='s4fold'){const n=s4i;fb.innerHTML+=n<3?`<br><br>📄 ฉบับที่ ${th(n+1)} (จ.${th(n+1)}) เสร็จ — <b>พลิกไปอีกฝั่ง</b> (ยังติดหมุดในสำนวน) แล้วปั๊ม<b>ฉบับที่ ${th(n+2)}</b> ต่อ`:`<br><br>🎉 ครบ ๔ ฉบับ — กด <b>“⚖️ ส่งให้ผู้พิพากษาลงชื่อ”</b> ใต้กระดาษ`;
+      setTimeout(()=>{if(doc!=='set4')return;const pg=$('#paper .pg4');if(pg)pg.classList.add('flip');$('#paper').querySelectorAll('.rectst,.fold4').forEach(e=>e.classList.add('flip'))},900);
+      setTimeout(()=>{if(doc!=='set4')return;s4i++;placed=new Set();sel=s4i<4?nextStamp():null;renderLab()},1700)}
+    else if(placed.size===D.stamps.length)fb.innerHTML+=`<br><br>🎉 <b>ครบถ้วน!</b> ${doc==='exhibit'?'ลองเปลี่ยน “ฝ่ายที่อ้าง” เป็น ล. / ร. / ค. แล้วทำอีกครั้ง':'ลองเอกสารฉบับอื่นต่อได้'}`;
   }else{
     const el=put(sel,x,y,true);setTimeout(()=>el.remove(),900);sfx('bad');
     let why='ควรอยู่ในตำแหน่งที่กำหนด';
@@ -4243,7 +4310,7 @@ regG('📌 ความรู้ทนาย','P01','ใบมอบฉันท
  [{p:0,x:45,y:120,t:'ป.วิ.พ. ม.๖๔ ระบุกิจการไว้จำกัด — นอกจากนี้ต้องเป็นทนายหรือคู่ความทำเอง'}]);
 
 /* วัตถุพยาน วล.๑ — แฟลชไดรฟ์คลิปกล้องหน้ารถจำเลย */
-const VSHEET=(o)=>Hq(`<div class="vbox"><div>ศาล <b>จังหวัดตัวอย่าง</b></div><div>คดีหมายเลขดำที่ <b>${o.no}</b></div><div>เอกสารหมาย <b class="mk">${o.mk}</b><b>(แฟลชไดรฟ์ ๑ อัน)</b></div><div>ผู้อ้างส่ง <b>${o.party}</b></div><div>ผู้พิพากษา <b><span class="sgp">(ผู้พิพากษาลงชื่อ)</span></b></div><div>วันที่ <b>${o.date}</b></div></div>
+const VSHEET=(o)=>Hq(`<div class="vbox"><div><span style="font-weight:700;color:#1d1a16">${XCOURT}</span></div><div>${CROW(o.no,1).replace('xcrow fill','xcrow mini')}</div><div>เอกสารหมาย <b class="mk">${o.mk}</b><b>(แฟลชไดรฟ์ ๑ อัน)</b></div><div>ผู้อ้างส่ง <b>${o.party}</b></div><div>ผู้พิพากษา <b><span class="sgp">(ผู้พิพากษาลงชื่อ)</span></b></div><div>วันที่ <b>${o.date}</b></div></div>
 <div style="height:30%"></div>
 ${ZIPBAG(o.mk,{no:o.no})}
 <p class="hc" style="font-size:.78em;color:#555;margin:2% 0 0">▲ กระดาษ A4 · ตรายางช่องหมายมุมขวาบน · ถุงซิปล็อกเย็บลวด ๒ จุดที่ขอบล่าง · แฟลชไดรฟ์ติดป้าย ${o.mk} และเลขคดี</p>`);
