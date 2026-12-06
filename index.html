@@ -24,6 +24,9 @@ main{max-width:1320px;margin:0 auto;padding:18px}
 section{display:none}section.on{display:block}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.row{min-width:0;max-width:100%}
+#docSel,#partySel{max-width:100%;min-width:0;text-overflow:ellipsis}
+html,body{max-width:100%;overflow-x:hidden}
 select,button.b{font:inherit;border-radius:9px;border:1px solid var(--line);padding:8px 12px;background:#fff;cursor:pointer}
 button.b.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
 button.b:disabled{opacity:.4;cursor:default}
