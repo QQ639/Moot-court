@@ -4873,18 +4873,19 @@ function buildCaseSummaries(){
   const pages=[],notes=[],dayPg={};let i=0,curDay=null;
   while(i<rows.length){
    const first=!pages.length;let body='',cnt=0,pend=[];
-   if(!rows[i].day&&curDay)body=dayRow(curDay,true);
-   const draw=b=>{hp.innerHTML=top(first)+`<table class="ht sumt">${thead}${b}</table>`;return hp.querySelector('table')};
+   hp.innerHTML=top(first)+`<table class="ht sumt"><tbody>${thead}</tbody></table>`;
+   const T=hp.querySelector('table'),TB=T.tBodies[0],bot=()=>{const tr=TB.lastElementChild;return T.offsetTop+tr.offsetTop+tr.offsetHeight};
+   const add1=h=>{TB.insertAdjacentHTML('beforeend',h);return TB.lastElementChild};
+   if(!rows[i].day&&curDay){const h=dayRow(curDay,true);add1(h);body=h}
    while(i<rows.length){
-    const r=rows[i],add=r.day?dayRow(r.day):r.html;const T=draw(body+add);
-    const tr=T.rows[T.rows.length-1];
-    if(tr.offsetTop+T.offsetTop+tr.offsetHeight>LIM&&cnt>0)break;
-    const yy=tr.offsetTop+T.offsetTop+tr.offsetHeight/2;
+    const r=rows[i],h=r.day?dayRow(r.day):r.html;const tr=add1(h);
+    if(bot()>LIM&&cnt>0){tr.remove();break}
+    const yy=T.offsetTop+tr.offsetTop+tr.offsetHeight/2;
     if(r.day){ // อย่าให้หัววันค้างท้ายหน้า
-     const nx=rows[i+1];if(nx&&!nx.day){const T2=draw(body+add+nx.html),t2=T2.rows[T2.rows.length-1];if(t2.offsetTop+T2.offsetTop+t2.offsetHeight>LIM&&cnt>0)break}
+     const nx=rows[i+1];if(nx&&!nx.day){const t2=add1(nx.html);const over=bot()>LIM;t2.remove();if(over&&cnt>0){tr.remove();break}}
      curDay=r.day;pend.push({t:r.day,c:r.cnt,y:yy,id:r.id});
     }
-    body+=add;cnt++;i++;
+    body+=h;cnt++;i++;
    }
    pend.forEach(d=>{dayPg[d.id]=pages.length});
   pend.forEach(d=>notes.push({p:pages.length,x:22,y:Math.round(d.y),t:`${escH(d.t)} <span class="muted">(${th(d.c)} รายการ)</span>`}));
@@ -4897,8 +4898,9 @@ function buildCaseSummaries(){
  host.remove();
  const S=Object.values(DOCLIB).filter(d=>d.short),C={};S.forEach(d=>C[d.g]=(C[d.g]||0)+1);S.forEach(d=>{if(C[d.g]>1)d.n='📋 สรุปทั้งคดี — '+d.short});
 }
-buildCaseSummaries();
-try{document.fonts&&document.fonts.ready.then(()=>{buildCaseSummaries();if(/^SUM\d+$/.test(docId)){if(!DOCLIB[docId])docId='SUM1';docPg=Math.min(docPg,DOCLIB[docId].pages.length-1)}renderDoc()})}catch(e){}
+/* สร้างสรุปคดีหลังหน้าเว็บแสดงผลแล้ว (ไม่ให้หน่วงการโหลด) */
+var sumBuilt=false;function sumReady(){if(sumBuilt)return;sumBuilt=true;buildCaseSummaries();if(/^SUM\d+$/.test(docId)){if(!DOCLIB[docId])docId='SUM1';docPg=Math.min(docPg,DOCLIB[docId].pages.length-1)}renderDoc();try{if(typeof cur!=='undefined'&&cur&&typeof renderSim==='function')renderSim(false)}catch(e){}}
+try{(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(sumReady,50))}catch(e){}setTimeout(sumReady,2500);
 renderDoc();
 
 /* ================= ROADMAP: เส้นทางคดี & วันนัด ================= */
